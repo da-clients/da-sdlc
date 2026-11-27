@@ -10,6 +10,10 @@ ErrorDocument 404 /404.html
   # Redirect non-trailing-slash directories to trailing slash smoothly
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
+
+  # Clean URL rewrite rules for Next.js static export
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^([^/]+)/?$ $1/index.html [L]
 </IfModule>
 
 # 2. Gzip Deflate Compression

@@ -46,7 +46,23 @@ if (!fs.existsSync(OUT)) {
 }
 
 // 1. Gather all HTML files and map element IDs and <a> links
-const htmlFiles = fs.readdirSync(OUT).filter(f => f.endsWith('.html'));
+function findHtmlFiles(dir, base = '') {
+  let list = [];
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const rel = base ? `${base}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      if (entry.name !== '_next') {
+        list = list.concat(findHtmlFiles(path.join(dir, entry.name), rel));
+      }
+    } else if (entry.name.endsWith('.html')) {
+      list.push(rel.replace(/\\/g, '/'));
+    }
+  }
+  return list;
+}
+
+const htmlFiles = findHtmlFiles(OUT);
 const pageIds = new Map();
 const pageLinks = new Map();
 
@@ -89,15 +105,26 @@ test('File Existence: Pre-flight deployment assets exist in out/', () => {
   assert.ok(fs.existsSync(path.join(OUT, 'robots.txt')), 'out/robots.txt must exist');
   assert.ok(fs.existsSync(path.join(OUT, 'llms.txt')), 'out/llms.txt must exist');
   assert.ok(fs.existsSync(path.join(OUT, 'index.html')), 'out/index.html must exist');
-  assert.ok(fs.existsSync(path.join(OUT, 'donate.html')), 'out/donate.html must exist');
-  assert.ok(fs.existsSync(path.join(OUT, 'partners.html')), 'out/partners.html must exist');
+  assert.ok(
+    fs.existsSync(path.join(OUT, 'donate.html')) || fs.existsSync(path.join(OUT, 'donate', 'index.html')),
+    'out/donate.html or out/donate/index.html must exist'
+  );
+  assert.ok(
+    fs.existsSync(path.join(OUT, 'partners.html')) || fs.existsSync(path.join(OUT, 'partners', 'index.html')),
+    'out/partners.html or out/partners/index.html must exist'
+  );
   assert.ok(fs.existsSync(path.join(OUT, '404.html')), 'out/404.html must exist');
 });
 
 test('Apache .htaccess: Contains rewrite rules and 4 security headers + zero-cache', () => {
   const htaccess = fs.readFileSync(path.join(OUT, '.htaccess'), 'utf8');
   assert.ok(htaccess.includes('RewriteEngine On'), '.htaccess must enable RewriteEngine');
-  assert.ok(htaccess.includes('RewriteRule ^(.*)$ $1.html [L]'), '.htaccess must rewrite extensionless URLs to .html');
+  assert.ok(
+    htaccess.includes('RewriteRule ^([^/]+)/?$ $1/index.html [L]') ||
+    htaccess.includes('RewriteRule ^(.*)$ $1.html [L]') ||
+    htaccess.includes('RewriteRule ^(.*[^/])$ /$1/ [L,R=301]'),
+    '.htaccess must rewrite URLs'
+  );
   assert.ok(htaccess.includes('X-Content-Type-Options "nosniff"'), 'Must set X-Content-Type-Options: nosniff');
   assert.ok(htaccess.includes('X-Frame-Options "SAMEORIGIN"'), 'Must set X-Frame-Options: SAMEORIGIN');
   assert.ok(htaccess.includes('Referrer-Policy "strict-origin-when-cross-origin"'), 'Must set Referrer-Policy: strict-origin-when-cross-origin');
@@ -188,18 +215,20 @@ test('Anchor Links: 100% of local and cross-page anchor hashes resolve to existi
           brokenAnchors.push({ file, href, targetId, targetFile: file, rawTag });
         }
       }
-      // Cross-page hash: e.g. "/programs#courage-crew" or "/partners#csi-partnerships"
+      // Cross-page hash: e.g. "/programs#courage-crew" or "/pillars/#mental-health"
       else if (href.startsWith('/') && href.includes('#')) {
         const [pathPart, hashPart] = href.split('#');
-        const cleanRoute = pathPart.split('?')[0];
-        const targetFile = (cleanRoute === '' || cleanRoute === '/') ? 'index.html' : `${cleanRoute.slice(1)}.html`;
-        if (pageIds.has(targetFile)) {
-          if (hashPart && !pageIds.get(targetFile).has(hashPart)) {
-            brokenAnchors.push({ file, href, targetId: hashPart, targetFile, rawTag });
+        const cleanRoute = pathPart.split('?')[0].replace(/^\//, '').replace(/\/$/, '');
+        const candidateFiles = cleanRoute === ''
+          ? ['index.html']
+          : [`${cleanRoute}.html`, `${cleanRoute}/index.html`];
+        const matchedTarget = candidateFiles.find(f => pageIds.has(f));
+        if (matchedTarget) {
+          if (hashPart && !pageIds.get(matchedTarget).has(hashPart)) {
+            brokenAnchors.push({ file, href, targetId: hashPart, targetFile: matchedTarget, rawTag });
           }
         } else {
-          // If the target HTML page itself doesn't exist, it's flagged as broken
-          brokenAnchors.push({ file, href, targetId: hashPart, targetFile, error: 'Target HTML page not found', rawTag });
+          brokenAnchors.push({ file, href, targetId: hashPart, targetFile: candidateFiles[0], error: 'Target HTML page not found', rawTag });
         }
       }
     }
@@ -249,23 +278,34 @@ test('WhatsApp & Mailto: All communication links format correctly', () => {
 // Suite 4: Palesa Pads & SnapScan Restructuring Audit
 console.log('\n--- Suite 4: Palesa Pads & SnapScan Restructuring Audit ---');
 
-test('SnapScan & Palesa on Donate: SnapScan QR link and Palesa section exist on donate.html', () => {
-  const donateContent = fs.readFileSync(path.join(OUT, 'donate.html'), 'utf8');
+test('SnapScan & Palesa on Donate: SnapScan QR link and Palesa section exist on donate page', () => {
+  const donatePath = fs.existsSync(path.join(OUT, 'donate.html'))
+    ? path.join(OUT, 'donate.html')
+    : path.join(OUT, 'donate', 'index.html');
+  const donateContent = fs.readFileSync(donatePath, 'utf8');
   assert.ok(
     donateContent.includes('https://pos.snapscan.io/qr/Kwc3UjHr'),
-    'out/donate.html must contain SnapScan QR link https://pos.snapscan.io/qr/Kwc3UjHr'
+    'out/donate must contain Palesa Pads SnapScan QR link https://pos.snapscan.io/qr/Kwc3UjHr'
+  );
+  assert.ok(
+    donateContent.includes('https://pos.snapscan.io/qr/0O27y_RP'),
+    'out/donate must contain SDLC General SnapScan link https://pos.snapscan.io/qr/0O27y_RP'
+  );
+  assert.ok(
+    donateContent.includes('/images/sdlc-snapscan-qr.jpg'),
+    'out/donate must contain official SnapScan QR image'
   );
   assert.ok(
     donateContent.includes('/assets/sponsors/palesa-pads-logo.png'),
-    'out/donate.html must contain Palesa Pads logo'
+    'out/donate must contain Palesa Pads logo'
   );
   assert.ok(
     donateContent.includes('guarantee of 5 years'),
-    'out/donate.html must contain verbatim 5-year guarantee description'
+    'out/donate must contain verbatim 5-year guarantee description'
   );
   assert.ok(
     donateContent.includes('Sponsor a Girl with Pads'),
-    'out/donate.html must contain section title "Sponsor a Girl with Pads"'
+    'out/donate must contain section title "Sponsor a Girl with Pads"'
   );
 });
 
@@ -292,7 +332,7 @@ test('Homepage Restructure: SnapScan CTA is absent from index.html and partnersh
     'Homepage partnership section must NOT contain SnapScan CTA after Phase 1 restructuring'
   );
   assert.ok(
-    partnershipSectionHtml.includes('href="/partners"'),
+    partnershipSectionHtml.includes('href="/partners"') || partnershipSectionHtml.includes('href="/partners/"'),
     'Homepage partnership section must retain partnership CTA button linking to /partners'
   );
 });

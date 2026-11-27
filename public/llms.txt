@@ -13,7 +13,7 @@
   - **Deandre Vanmali** (Board Member — BCom Informatics Honours scholar)
 - **Contact Email:** Info@sdlc.org.za
 - **Phone / WhatsApp:** +27 74 044 4098 / +27 82 884 1216
-- **SnapScan Donation Link:** https://pos.snapscan.io/qr/Kwc3UjHr
+- **SnapScan Donation Link:** https://pos.snapscan.io/qr/0O27y_RP
 - **Official Digital & Web Architecture Sponsor:** Digital Architect (https://www.digitalarchitectagency.co.za)
 
 ## The 4 M.E.E.T. Pillars (Plus Corporate CSI Track)
@@ -29,6 +29,7 @@
 - **Entrepreneurship In-a-Box (R500 / kit — EFT Ref: `INABOX-ENTREPRENEURSHIP`):** "Secure the Bag" financial literacy guide, "Business Practice" workbook, pricing/budgeting journal, and mentorship resources for young aspiring founders.
 - **Technology In-a-Box (R650 / kit — EFT Ref: `INABOX-TECHNOLOGY`):** Digital literacy workbooks, responsible AI readiness guide, cybersecurity handbook, offline logic puzzles, and complete learner support pack.
 - **Palesa Pads Reusable Sanitary Towel Sponsorship:** Direct sponsorship via SnapScan (`https://pos.snapscan.io/qr/Kwc3UjHr`) for 5-year guaranteed reusable sanitary pads made in South Africa.
+- **BroSis BOND Outreach Partner Programme (R5,000 / trainee — EFT Ref: `BROSIS-BOND`):** Six-week trading skills and Big Brother / Big Sister mentorship programme for 10 young people delivered with Fabian Kalil (FX Cartel Ballito), combining weekly skills sessions with 3 SDLC wellbeing touchpoints (Launch, Mid-point, Closing). Educational programme; trading involves risk and no profits, income or employment are guaranteed.
 
 ## Official NPO Banking Details (For Direct EFT & Corporate CSI)
 - **Bank:** Standard Bank

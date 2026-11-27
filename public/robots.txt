@@ -19,4 +19,7 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Google-Agent
+Allow: /
+
 Sitemap: https://www.sdlc.org.za/sitemap.xml

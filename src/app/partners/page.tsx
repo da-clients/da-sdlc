@@ -250,7 +250,7 @@ export default function PartnersPage() {
 
                   <div className="flex flex-wrap items-center gap-4 pt-2">
                     <a
-                      href={siteConfig.banking.snapScanUrl}
+                      href={siteConfig.banking.palesaPadsSnapScanUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-6 py-3 rounded-xl bg-[#DA8688] text-white font-semibold text-sm hover:opacity-95 transition-all shadow-xs"

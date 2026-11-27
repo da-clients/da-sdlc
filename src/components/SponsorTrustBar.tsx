@@ -11,7 +11,7 @@ export default function SponsorTrustBar() {
             Backed By &amp; Partnered With Institutional, Municipal &amp; Technology Sponsors
           </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4 items-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 items-center">
           {siteConfig.sponsors.map((s) => {
             const card = (
               <div
@@ -38,6 +38,10 @@ export default function SponsorTrustBar() {
                       className={`max-h-12 max-w-[90%] w-auto object-contain mb-1.5 ${
                         s.name === 'TNT Creative Solutions'
                           ? 'bg-black px-1.5 py-1 rounded-md shadow-2xs'
+                          : s.name === 'SDR Helping Hand Foundation'
+                          ? 'bg-white px-1.5 py-0.5 rounded-md shadow-2xs'
+                          : s.name === 'JOV & CO. Agency'
+                          ? 'rounded-md shadow-2xs'
                           : ''
                       }`}
                     />

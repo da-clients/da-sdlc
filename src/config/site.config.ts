@@ -35,7 +35,8 @@ export const siteConfig = {
     branchName: "Universal Branch",
     branchCode: "000205",
     swiftCode: "SBZAJJ",
-    snapScanUrl: "https://pos.snapscan.io/qr/Kwc3UjHr",
+    snapScanUrl: "https://pos.snapscan.io/qr/0O27y_RP",
+    palesaPadsSnapScanUrl: "https://pos.snapscan.io/qr/Kwc3UjHr",
   },
   sponsors: [
     {
@@ -73,6 +74,16 @@ export const siteConfig = {
       name: "Palesa Pads",
       role: "Reusable Sanitary Towel Partner",
       logo: "/assets/sponsors/palesa-pads-logo.png",
+    },
+    {
+      name: "SDR Helping Hand Foundation",
+      role: "Family Initiative & Community Welfare Partner",
+      logo: "/assets/sponsors/sdr-helping-hand.jpg",
+    },
+    {
+      name: "JOV & CO. Agency",
+      role: "Brand & Experience Partner • Turning Visions Into Experiences",
+      logo: "/assets/sponsors/jov-and-co.jpg",
     },
     {
       name: "Digital Architect",

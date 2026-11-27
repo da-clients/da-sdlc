@@ -14,7 +14,23 @@ if (!fs.existsSync(OUT)) {
   process.exit(1);
 }
 
-const htmlFiles = fs.readdirSync(OUT).filter(f => f.endsWith('.html'));
+function findHtmlFiles(dir, base = '') {
+  let list = [];
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const rel = base ? `${base}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      if (entry.name !== '_next') {
+        list = list.concat(findHtmlFiles(path.join(dir, entry.name), rel));
+      }
+    } else if (entry.name.endsWith('.html')) {
+      list.push(rel.replace(/\\/g, '/'));
+    }
+  }
+  return list;
+}
+
+const htmlFiles = findHtmlFiles(OUT);
 console.log(`Discovered ${htmlFiles.length} HTML static files to audit.\n`);
 
 const anomalies = [];
@@ -101,7 +117,11 @@ for (const file of htmlFiles) {
       // SnapScan link format verification
       if (href.includes('snapscan')) {
         snapscanLinksCount++;
-        if (href !== 'https://pos.snapscan.io/qr/Kwc3UjHr') {
+        const validSnapscanUrls = [
+          'https://pos.snapscan.io/qr/0O27y_RP',
+          'https://pos.snapscan.io/qr/Kwc3UjHr',
+        ];
+        if (!validSnapscanUrls.includes(href)) {
           anomalies.push({ file, type: 'INVALID_SNAPSCAN_URL', href });
         }
         if (file === 'index.html') {
@@ -186,10 +206,14 @@ for (const file of htmlFiles) {
 
 // 4. In-depth Audit of Palesa Pads & SnapScan Restructuring
 
-// A. Check out/donate.html
-const donateContent = pageMap.get('donate.html').content;
+// A. Check out/donate.html or donate/index.html
+const donateEntry = pageMap.get('donate.html') || pageMap.get('donate/index.html');
+const donateContent = donateEntry ? donateEntry.content : '';
 if (!donateContent.includes('https://pos.snapscan.io/qr/Kwc3UjHr')) {
   anomalies.push({ file: 'donate.html', type: 'MISSING_SNAPSCAN_ON_DONATE' });
+}
+if (!donateContent.includes('https://pos.snapscan.io/qr/0O27y_RP')) {
+  anomalies.push({ file: 'donate.html', type: 'MISSING_SDLC_SNAPSCAN_ON_DONATE' });
 }
 if (!donateContent.includes('/assets/sponsors/palesa-pads-logo.png')) {
   anomalies.push({ file: 'donate.html', type: 'MISSING_PALESA_LOGO_ON_DONATE' });
@@ -200,8 +224,11 @@ if (!donateContent.includes('Sponsor a Girl with Pads')) {
 if (!donateContent.includes('guarantee of 5 years')) {
   anomalies.push({ file: 'donate.html', type: 'MISSING_PALESA_VERBATIM_COPY_ON_DONATE' });
 }
-if (!donateContent.includes('href="/partners"') || !donateContent.includes('href="/contact"')) {
+if (!donateContent.includes('href="/partners"') && !donateContent.includes('href="/partners/"')) {
   anomalies.push({ file: 'donate.html', type: 'MISSING_CSI_LINKS_ON_DONATE' });
+}
+if (!donateContent.includes('href="/contact"') && !donateContent.includes('href="/contact/"')) {
+  anomalies.push({ file: 'donate.html', type: 'MISSING_CONTACT_LINK_ON_DONATE' });
 }
 
 // B. Check out/index.html
@@ -242,7 +269,7 @@ if (headingPos === -1) {
       detail: 'Palesa pads description found in homepage partnership section'
     });
   }
-  if (!partnershipHtml.includes('href="/partners"')) {
+  if (!partnershipHtml.includes('href="/partners"') && !partnershipHtml.includes('href="/partners/"')) {
     anomalies.push({
       file: 'index.html',
       type: 'MISSING_PARTNERS_CTA_IN_PARTNERSHIP_SECTION',
@@ -261,9 +288,6 @@ if (!fs.existsSync(htaccessPath)) {
   const requiredDirectives = [
     'RewriteEngine On',
     'RewriteCond %{REQUEST_FILENAME} !-f',
-    'RewriteCond %{REQUEST_FILENAME} !-d',
-    'RewriteCond %{REQUEST_FILENAME}.html -f',
-    'RewriteRule ^(.*)$ $1.html [L]',
     'X-Content-Type-Options "nosniff"',
     'X-Frame-Options "SAMEORIGIN"',
     'Referrer-Policy "strict-origin-when-cross-origin"',
@@ -274,6 +298,9 @@ if (!fs.existsSync(htaccessPath)) {
     if (!htContent.includes(d)) {
       anomalies.push({ file: '.htaccess', type: 'MISSING_HTACCESS_DIRECTIVE', directive: d });
     }
+  }
+  if (!htContent.includes('RewriteRule ^([^/]+)/?$ $1/index.html [L]') && !htContent.includes('RewriteRule ^(.*)$ $1.html [L]')) {
+    anomalies.push({ file: '.htaccess', type: 'MISSING_HTACCESS_REWRITE_RULE' });
   }
 }
 

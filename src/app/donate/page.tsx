@@ -71,6 +71,10 @@ export default function DonatePage() {
     `Hi Simonia! I have made a contribution to SDLC (NPO 301-712) towards the ${selectedBox.title} (R${selectedBox.amountZAR} / Ref: ${selectedBox.eftReference}). Please find our details / Proof of Payment attached!`
   )}`;
 
+  const brosisWhatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+    `Hi Simonia! I would like to sponsor a young trainee or get involved as a Big Brother / Big Sister in the BroSis BOND programme (R5,000 per trainee / EFT Ref: BROSIS-BOND).`
+  )}`;
+
   const emailNotificationUrl = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
     `SDLC Donation / Proof of Payment (${selectedBox.title}) — NPO 301-712`
   )}&body=${encodeURIComponent(
@@ -301,12 +305,26 @@ export default function DonatePage() {
                   </div>
 
                   {/* QR Code Container */}
-                  <div className="mx-auto w-32 h-32 rounded-2xl bg-sky-50 dark:bg-slate-800 p-2.5 border-2 border-dashed border-sky-300 dark:border-slate-700 flex flex-col items-center justify-center">
-                    <svg className="w-10 h-10 text-sky-600 dark:text-[#84CEE2] mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-                    </svg>
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                      SnapScan QR
+                  <div className="mx-auto w-44 sm:w-48 rounded-2xl bg-white p-3 border-2 border-slate-200 dark:border-slate-700 shadow-sm flex flex-col items-center justify-center">
+                    <a
+                      href={siteConfig.banking.snapScanUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Scan with SnapScan app or click to pay"
+                      className="block group"
+                    >
+                      <img
+                        src="/images/sdlc-snapscan-qr.jpg"
+                        alt="Simonia Development Learning Centre Official SnapScan QR Code"
+                        width={200}
+                        height={283}
+                        className="w-full h-auto rounded-xl object-contain group-hover:scale-[1.02] transition-transform duration-200"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
+                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-1.5">
+                      Scan via SnapScan App
                     </span>
                   </div>
 
@@ -548,7 +566,7 @@ export default function DonatePage() {
               {/* Actions: SnapScan Direct Sponsor & Corporate CSI Inquiries */}
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <a
-                  href="https://pos.snapscan.io/qr/Kwc3UjHr"
+                  href={siteConfig.banking.palesaPadsSnapScanUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-[#DA8688] text-slate-950 hover:opacity-90 transition-all shadow-sm"
@@ -568,6 +586,108 @@ export default function DonatePage() {
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
                 >
                   <span>Contact Executive Team</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5B. BROSIS BOND OUTREACH PARTNER PROGRAMME SECTION (Directly Beneath Palesa Pads) */}
+      <section id="brosis-bond" className="pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto scroll-mt-24">
+        <div className="rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#90D1BB]/50 dark:border-[#90D1BB]/35 p-6 sm:p-10 shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Visual Card: BroSis BOND Poster Thumbnail */}
+            <div className="lg:col-span-4 flex flex-col items-center sm:items-start text-center sm:text-left">
+              <a
+                href="/assets/brosis-bond-poster.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-44 sm:w-48 rounded-2xl overflow-hidden mb-5 shadow-md border border-slate-200 dark:border-slate-700 block group"
+                title="View Full BroSis BOND Programme Poster"
+              >
+                <img
+                  src="/assets/brosis-bond-poster.jpg"
+                  alt="BroSis BOND — A Big Brother. A Big Sister. A Bigger Future."
+                  className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                  loading="lazy"
+                />
+              </a>
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#90D1BB]/20 text-[#22725a] dark:text-[#90D1BB] mb-2">
+                SDLC Outreach Partner Programme
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-slate-900 dark:text-white">
+                Become a Big Brother or Big Sister
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                BroSis BOND &bull; Delivered with Fabian Kalil – FX Cartel Ballito
+              </p>
+            </div>
+
+            {/* Content & Action CTAs */}
+            <div className="lg:col-span-8 space-y-6">
+              <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                Invest in a person and help unlock a future. <strong>BroSis BOND</strong> is a six-week trading skills and mentorship programme for 10 young people — pairing structured weekly skills training from FX Cartel Ballito with 3 SDLC wellbeing touchpoints and weekly Big Brother or Big Sister check-ins across Mental Health, Education, Entrepreneurship, and Technology.
+              </p>
+
+              {/* Two Highlight Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700 flex flex-col justify-between gap-2">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-[#90D1BB]">
+                        R5,000 Training Per Trainee
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => copyText('brosis', 'BROSIS-BOND')}
+                        className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 cursor-pointer"
+                      >
+                        {copiedField === 'brosis' ? 'Copied Ref ✓' : 'Copy Ref'}
+                      </button>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      EFT Ref: <span className="font-mono font-bold text-slate-900 dark:text-white">BROSIS-BOND</span>. Funds the 6-week skills course, 3 SDLC touchpoints (Launch, Mid-point, Closing), and weekly mentorship check-ins.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-[#F2CB6F]">
+                    10 Trainees &bull; 6 Weeks &bull; Educational Focus
+                  </span>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Educational programme built on all 4 M.E.E.T. pillars. Trading involves risk; no profits, income or employment are guaranteed.
+                  </p>
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                <a
+                  href={siteConfig.banking.snapScanUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-[#90D1BB] text-slate-950 hover:opacity-90 transition-all shadow-sm"
+                >
+                  <span>Sponsor via SnapScan</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  href={brosisWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:opacity-90 transition-all shadow-sm"
+                >
+                  <span>Enquire on WhatsApp</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <Link
+                  href="/programs#brosis-bond"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+                >
+                  <span>View 6-Week Journey</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>

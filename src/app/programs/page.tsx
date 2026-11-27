@@ -233,6 +233,164 @@ export default function ProgramsPage() {
           </div>
         </section>
 
+        {/* OUTREACH PARTNER PROGRAMME: BROSIS BOND™ */}
+        <section
+          id="brosis-bond"
+          className="scroll-mt-28 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#90D1BB]/70 p-6 sm:p-10 shadow-sm space-y-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-6">
+            <div>
+              <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#90D1BB] text-slate-950 mb-2">
+                SDLC Outreach Partner Programme • Youth Skills &amp; Mentorship
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl text-slate-900 dark:text-white">
+                BroSis BOND — A Big Brother. A Big Sister. A Bigger Future.
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-1">
+                A six-week trading skills and mentorship programme for 10 young people, delivered with Fabian Kalil – FX Cartel Ballito.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/donate#brosis-bond"
+                className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#90D1BB] text-slate-950 hover:opacity-90 transition-all shadow-xs"
+              >
+                Become a Big Brother or Big Sister →
+              </Link>
+              <a
+                href="/assets/brosis-bond-poster.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 transition-colors"
+              >
+                Open Full Poster
+              </a>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-6">
+              {/* Key Programme Metrics Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                {[
+                  { label: 'Trainees', value: '10 Trainees', accent: '#84CEE2' },
+                  { label: 'Duration', value: '6 Weeks', accent: '#DA8688' },
+                  { label: 'Support', value: '3 SDLC Touchpoints', accent: '#90D1BB' },
+                  { label: 'Sponsorship', value: 'R5,000 / Trainee', accent: '#F2CB6F' },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700"
+                    style={{ borderTopWidth: '3px', borderTopColor: stat.accent }}
+                  >
+                    <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+                      {stat.value}
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* 6-Week Trading Course */}
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-serif text-xl text-slate-900 dark:text-white">
+                    Trading Course with FX Cartel Ballito
+                  </h3>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white dark:bg-slate-800 border border-slate-700">
+                    FX Cartel contact: 082 802 4647
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                  {[
+                    { week: 'Week 1', title: 'Foundations', desc: 'Markets and trading basics' },
+                    { week: 'Week 2', title: 'Understanding the market', desc: 'Charts and price moves' },
+                    { week: 'Week 3', title: 'Tools & analysis', desc: 'Platforms and guided practice' },
+                    { week: 'Week 4', title: 'Strategy & discipline', desc: 'Planning, risk and focus' },
+                    { week: 'Week 5', title: 'Practice & reflection', desc: 'Guided exercises, feedback' },
+                    { week: 'Week 6', title: 'Review & next steps', desc: 'Review and learning plan' },
+                  ].map((w) => (
+                    <div
+                      key={w.week}
+                      className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800"
+                    >
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#22725a] dark:text-[#90D1BB]">
+                        {w.week}
+                      </span>
+                      <div className="font-bold text-slate-900 dark:text-white mt-0.5">
+                        {w.title}
+                      </div>
+                      <p className="text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">
+                        {w.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Mentorship & Wellbeing */}
+              <div className="space-y-3">
+                <h3 className="font-serif text-xl text-slate-900 dark:text-white">
+                  Mentorship &amp; Wellbeing with SDLC and Your Big Brother or Sister
+                </h3>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                  {[
+                    { stage: 'Launch', desc: 'Meet your BroSis, set goals', highlight: true },
+                    { stage: 'Bond Check-Ins', desc: 'Weekly encouragement', highlight: false },
+                    { stage: 'Mid-Point', desc: 'Reflect, reset, keep going', highlight: true },
+                    { stage: 'Closing', desc: 'Celebrate and plan next steps', highlight: true },
+                  ].map((m) => (
+                    <div
+                      key={m.stage}
+                      className={`p-3.5 rounded-2xl border ${
+                        m.highlight
+                          ? 'bg-[#90D1BB]/18 border-[#90D1BB]/70 dark:bg-[#90D1BB]/15'
+                          : 'bg-white dark:bg-slate-950 border-slate-200/80 dark:border-slate-800'
+                      }`}
+                    >
+                      <div className="font-bold text-slate-900 dark:text-white">
+                        {m.stage}
+                      </div>
+                      <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
+                        {m.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Pillars & Verbatim Educational Disclaimer */}
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
+                <p className="font-semibold text-slate-800 dark:text-slate-200">
+                  Built on the SDLC pillars: Mental Health, Education, Entrepreneurship and Technology.
+                </p>
+                <p>
+                  Educational programme. Trading involves risk; no profits, income or employment are guaranteed. Weekly course topics are a proposed outline; the final syllabus is confirmed by the trainer.
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <a
+                href="/assets/brosis-bond-poster.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-md"
+              >
+                <img
+                  src="/assets/brosis-bond-poster.jpg"
+                  alt="BroSis BOND — SDLC Outreach Partner Programme Official Poster"
+                  loading="lazy"
+                  className="w-full h-auto object-contain"
+                />
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* ONGOING & UPCOMING M.E.E.T. COMMUNITY PROGRAMMES */}
         <section className="space-y-6">
           <div className="space-y-2">
