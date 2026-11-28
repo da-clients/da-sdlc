@@ -757,6 +757,31 @@ export const IMPACT_TIMELINE_EVENTS: ImpactTimelineEvent[] = [
       { src: "/assets/gallery/jhb-women-expo-8.jpg", alt: "Mental Health In-a-Box featuring Secret Garden mindfulness colouring book and bath salts" },
     ],
   },
+  {
+    id: "elevateher-jov-co-2026",
+    year: "2026",
+    dateLabel: "November 2026",
+    location: "Ballito, KwaZulu-Natal",
+    region: "KwaZulu-Natal",
+    pillar: "Education",
+    pillarColor: "#DA8688",
+    title: "ElevateHER – The Signature HER Moment Year-End Celebration",
+    partner: "Hosted by JOV & CO. Agency • With FX Cartel Ballito",
+    summary:
+      "Partnered with JOV & CO. Agency at the ElevateHER Year-End Celebration to collect stationery, books, and educational supplies for SDLC's Education in a Box – Back to School Initiative.",
+    detailedStory:
+      "Hosted by JOV & CO. Agency, ElevateHER – The Signature HER Moment Year-End Celebration brought women together in Ballito to celebrate community and give back. Through generous contributions towards the Sweetie Table and SDLC Outreach Table, guests collected an incredible range of pens, pencils, rulers, books, and stationery supplies for SDLC's Education in a Box – Back to School Initiative. Together, these donations will be transformed into meaningful back-to-school boxes supporting learners as they prepare for the new academic year — showing that when women come together, we don't just celebrate each other, we create opportunities and hope for the next generation.",
+    heroImage: "/assets/gallery/elevateher-jov-1.jpg",
+    images: [
+      { src: "/assets/gallery/elevateher-jov-1.jpg", alt: "SDLC Outreach Table featuring Courage Crew™ workbooks and BroSis BOND flyers at ElevateHER" },
+      { src: "/assets/gallery/elevateher-jov-2.jpg", alt: "Simonia Buys Marimuthoo and Fabian Kalil of FX Cartel Ballito presenting at ElevateHER" },
+      { src: "/assets/gallery/elevateher-jov-3.jpg", alt: "Simonia addressing guests beside the SDLC Courage Crew™ and FX Cartel Ballito banners" },
+      { src: "/assets/gallery/elevateher-jov-4.jpg", alt: "Simonia showcasing the SDLC Courage Crew™ mindfulness and breathing workbook" },
+      { src: "/assets/gallery/elevateher-jov-5.jpg", alt: "Guests gathered at JOV & CO.'s ElevateHER – The Signature HER Moment Year-End Celebration" },
+      { src: "/assets/gallery/elevateher-jov-6.jpg", alt: "Collected stationery, chalk, colour pencils, and Courage Crew™ packs for Education in a Box" },
+      { src: "/assets/gallery/elevateher-jov-7.jpg", alt: "Full table of donated A4 journals, rulers, pens, crayons, and back-to-school supplies" },
+    ],
+  },
 ];
 
 export const ADDITIONAL_GALLERY_COLLECTIONS: ImpactTimelineEvent[] = [

@@ -335,7 +335,7 @@ export default function GalleryTimelinePage() {
               />
             </div>
             <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 shrink-0">
-              Oct 2026
+              Nov 2026
             </span>
           </div>
 
